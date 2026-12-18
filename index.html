@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aareli Resort, Diveagar</title>
+<meta name="claude:search" content="An animated website for a beach resort on the Konkan coast. It opens on an illustrated sunset beach with rolling waves and swaying palms, then scrolls through the resort, a glowing fibre-optic pool, a seafood restaurant, events, a gallery and an enquiry form that opens WhatsApp. Deep green, sand gold and cream, like a boutique hotel or resort landing page.">
+<meta name="description" content="Aareli Resort, Diveagar: 21 premium rooms, an optical fibre swimming pool and authentic Malvani seafood, one minute from the sea on the Konkan coast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--green:#173d3b;--gold:#b99b68;--cream:#f6f3eb;--ink:#1c302d;--teal:#2f7f86;--coral:#d9825b;
+--bg:light-dark(#f6f3eb,#0f2422);--text:light-dark(#1c302d,#efe9dc);--soft:light-dark(#4b5e5a,#b9c4bf);--card:light-dark(#fffdf8,#163330);--line:light-dark(#e3dccb,#2a4a46);
+--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",system-ui,-apple-system,Segoe UI,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 var(--sans);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.05;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}
+h2 em,h1 em{font-style:italic;color:inherit}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(64px,9vw,128px);padding-inline:max(5vw,16px)}
+.kicker{font-size:14px;font-weight:500;color:var(--gold);letter-spacing:.04em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:500 16px var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .3s,background .3s,color .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gold{background:var(--gold);color:#13211f}
+.gold:hover{background:#cdb07c}
+.ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.ghost:hover{background:rgba(255,255,255,.12)}
+.line{border-color:var(--gold);color:var(--text);background:none}
+
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);transition:background .4s,box-shadow .4s}
+header.solid{background:rgba(23,61,59,.94);box-shadow:0 6px 30px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.brand img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 2px var(--gold),0 0 0 5px rgba(185,155,104,.35)}
+.brand b{font:600 20px var(--serif);display:block;letter-spacing:.06em}
+.brand small{font-size:13px;opacity:.8}
+nav{display:flex;align-items:center;gap:26px}
+nav a{color:#fff;text-decoration:none;font-size:15px;opacity:.9;position:relative}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+nav a:not(.btn):hover::after{transform:scaleX(1)}
+nav .btn{min-height:44px;padding:0 20px}
+#menuBtn{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font:500 15px var(--sans)}
+@media(max-width:980px){
+ #menuBtn{display:block}
+ nav{position:fixed;inset:0;background:var(--green);flex-direction:column;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .35s}
+ nav a{font:500 26px var(--serif)}
+ nav.open{opacity:1;pointer-events:auto}
+ #menuBtn{position:relative;z-index:2}
+}
+
+/* hero */
+#top{position:relative;min-height:max(100svh,760px);overflow:hidden;color:#fff;background:#173d3b;display:flex;flex-direction:column}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#sea{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cue{position:relative;z-index:3;align-self:center;margin-bottom:22px;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;color:#fff;opacity:.85}
+.cue i{width:1px;height:40px;background:linear-gradient(#fff,transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#top::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(15,36,34,.42),rgba(15,36,34,0) 50%),radial-gradient(ellipse at 50% 120%,rgba(15,36,34,.4),transparent 60%)}
+.hero-grid{position:relative;z-index:3;flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:center;max-width:1240px;width:100%;margin:0 auto;padding:120px max(5vw,16px) 40px}
+.hero-copy .kicker{color:#f6e3c0}
+.hero-copy h1{font-size:clamp(46px,6.6vw,96px)}
+.hero-copy h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em}
+.hero-copy h1 .w>span{display:inline-block}
+#rot{display:inline-block;color:#f2cf94}
+.hero-copy p{font-size:clamp(17px,1.6vw,20px);margin:22px 0 30px;max-width:44ch;color:#fdf3e2;text-shadow:0 1px 12px rgba(15,36,34,.6)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.rating{display:flex;align-items:center;gap:14px;margin-top:30px;font-size:15px;color:#f3e7d1}
+.rating i{width:1px;height:28px;background:rgba(246,227,192,.4)}
+.rating b{font:500 26px var(--serif);color:#fff;margin-right:6px}
+.hero-art{position:relative;justify-self:center;width:min(100%,420px);aspect-ratio:4/5}
+.harch{position:absolute;inset:0;border-radius:999px 999px 24px 24px;overflow:hidden;box-shadow:0 40px 90px -30px rgba(0,0,0,.65)}
+.harch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);transition:opacity 1.4s ease,transform 7s linear}
+.harch img.on{opacity:1;transform:scale(1)}
+.harch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,36,34,.7))}
+.hline{position:absolute;inset:-14px;width:calc(100% + 28px);height:calc(100% + 28px);overflow:visible;fill:none;stroke:#d8bb86;stroke-width:1.4}
+.cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;justify-content:space-between;align-items:end;gap:10px}
+.cap b{font:italic 500 22px var(--serif)}
+.cap span{font-size:13px;color:#f0e5d0}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.45);transition:background .4s,width .4s}.dots i.on{background:#f2cf94;width:20px;border-radius:4px}
+.seal{position:absolute;left:-58px;top:16%;width:132px;height:132px;z-index:4}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.seal svg text{font:500 10.5px var(--sans);letter-spacing:3.2px;fill:#f6e3c0}
+.seal img{position:absolute;inset:26px;width:80px;height:80px;border-radius:50%;box-shadow:0 0 0 2px #b99b68,0 10px 30px rgba(0,0,0,.35)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pill{position:absolute;right:-26px;bottom:24%;z-index:4;background:rgba(246,243,235,.95);color:#173d3b;border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -10px rgba(0,0,0,.4);display:flex;gap:12px;align-items:center;animation:bob 4s ease-in-out infinite}
+.pill b{display:block;font:600 16px var(--serif)}.pill span{font-size:13px;color:#4b5e5a}
+.pill svg{width:34px;height:34px;flex:none}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.wave{animation:drift linear infinite}
+@keyframes drift{to{transform:translateX(-1440px)}}
+.cloud{animation:cloud linear infinite}
+@keyframes cloud{from{transform:translateX(-400px)}to{transform:translateX(1700px)}}
+#rays{transform-box:fill-box;transform-origin:center;animation:spin 90s linear infinite}
+.boat{animation:boat 7s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes boat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-4px) rotate(2deg)}}
+.palm .fronds{transform-box:fill-box;transform-origin:50% 100%;animation:sway 5s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3.5deg)}}
+.twinkle{animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:.95}}
+.bird{animation:fly 30s linear infinite}
+@keyframes fly{from{transform:translate(-200px,0)}to{transform:translate(1700px,-90px)}}
+.bird path{animation:flap .9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.4)}}
+.foam{stroke-dasharray:60 40;animation:foam 6s linear infinite}
+@keyframes foam{to{stroke-dashoffset:-400}}
+@media(max-width:900px){
+ .hero-grid{grid-template-columns:minmax(0,1fr);padding-top:110px}
+ .hero-art{display:none}
+}
+/* stats */
+#facts{background:var(--green);color:#fff;padding-block:clamp(40px,5vw,64px)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fact{border-left:1px solid rgba(185,155,104,.5);padding-left:20px}
+.fact b{display:block;font:500 clamp(40px,5vw,60px)/1 var(--serif);color:var(--gold)}
+.fact span{display:block;margin-top:8px;font-size:15px;color:#e5ddcc}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* story */
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,96px);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.split p+p{margin-top:16px}
+.split .btn{margin-top:30px}
+.arch{border-radius:999px 999px 18px 18px;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px rgba(23,61,59,.55)}
+.arch::after{content:"";position:absolute;inset:12px;border:1px solid rgba(246,243,235,.7);border-radius:999px 999px 10px 10px;pointer-events:none}
+.arch img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;transform:scale(1.12)}
+.sig{font:italic 500 22px var(--serif);color:var(--gold);margin-top:24px}
+
+/* stay */
+#stay{position:relative;min-height:88vh;display:grid;align-items:end;color:#fff;overflow:hidden;padding-inline:max(5vw,16px);padding-block:clamp(64px,9vw,120px)}
+#stay .bg{position:absolute;inset:-12% 0;background:url(img/resort-night.webp) 70% center/cover}
+#stay::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(15,36,34,.85),rgba(15,36,34,.25) 65%),linear-gradient(180deg,transparent 40%,rgba(15,36,34,.85))}
+#stay .wrap{position:relative;z-index:2;width:100%}
+#stay h2{max-width:14ch}
+#stay .lead{color:#e9e2d3;margin:20px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.chips span{border:1px solid rgba(185,155,104,.7);border-radius:999px;padding:8px 16px;font-size:15px;background:rgba(23,61,59,.45)}
+
+/* pool */
+#pool{background:#0b1f1e;color:#fff;position:relative;overflow:hidden}
+#pool .kicker{color:#8fd8de}
+#pool .lead{color:#c5d6d3}
+#fibre{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+#pool .split{position:relative}
+.pool-frame{border-radius:22px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(143,216,222,.3),0 40px 80px -30px rgba(47,127,134,.8)}
+.pool-frame img{width:100%;aspect-ratio:8/5;object-fit:cover}
+.pool-frame .day{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,236,200,.8),rgba(47,127,134,.35));mix-blend-mode:normal}
+.pool-tag{position:absolute;left:18px;bottom:16px;background:rgba(11,31,30,.75);border:1px solid rgba(143,216,222,.5);padding:8px 14px;border-radius:999px;font-size:14px}
+
+/* dining */
+#dining{overflow:hidden}
+#dining .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}
+.hours{display:flex;flex-wrap:wrap;gap:12px}
+.hours div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px}
+.hours b{display:block;font:500 15px var(--sans);color:var(--gold)}
+.hours span{font-size:15px}
+.lion{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.lion svg{width:46px;height:46px;flex:none}
+.stage{--cw:clamp(250px,32vw,400px);position:relative;margin-inline:calc(-1*max(5vw,16px))}
+.rail{position:relative;display:flex;gap:clamp(14px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;padding:40px calc(50% - var(--cw)/2) 30px;scrollbar-width:none;perspective:1400px}
+.rail::-webkit-scrollbar{display:none}
+.dish{flex:0 0 var(--cw);scroll-snap-align:center;position:relative;aspect-ratio:4/5;border-radius:30px;overflow:hidden;background:#0f2422;box-shadow:0 30px 60px -30px rgba(23,61,59,.6);will-change:transform;cursor:pointer}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.dish.on img{transform:scale(1.06)}
+.dish::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,36,34,0) 45%,rgba(15,36,34,.92))}
+.dish::before{content:"";position:absolute;inset:12px;z-index:2;border:1px solid rgba(216,187,134,0);border-radius:22px;transition:border-color .6s}
+.dish.on::before{border-color:rgba(216,187,134,.75)}
+.dish .t{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 28px 30px;color:#fff}
+.dish .tag{display:inline-block;font-size:13px;color:#13211f;background:#d8bb86;border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.dish h3{font-size:clamp(24px,2.3vw,30px)}
+.dish p{font-size:15px;color:#e6dccb;margin-top:8px;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s,opacity .6s}
+.dish.on p{max-height:80px;opacity:1}
+.rail-nav{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+.rail-nav button{width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);background:none;color:var(--text);font-size:20px;cursor:pointer;transition:background .3s,color .3s}
+.rail-nav button:hover{background:var(--gold);color:#13211f}
+.prog{display:flex;gap:6px;flex:1;min-width:160px;max-width:420px}
+.prog i{flex:1;height:3px;border-radius:2px;background:var(--line);overflow:hidden;position:relative;cursor:pointer}
+.prog i::after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left}
+.prog i.done::after{transform:scaleX(1)}
+.prog i.on::after{animation:fill var(--dur,5s) linear forwards}
+.stage.paused .prog i.on::after{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+#dishName{font:italic 500 20px var(--serif);color:var(--gold);min-width:0}
+
+/* gallery */
+#gallery .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(150px,17vw,230px);grid-auto-flow:dense;gap:14px;margin-top:40px}
+.tile{all:unset;position:relative;border-radius:22px;overflow:hidden;cursor:zoom-in;background:#0f2422;display:block}
+.tile:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.tile:hover img{transform:scale(1.08)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(15,36,34,.85));opacity:0;transition:opacity .5s}
+.tile:hover::after,.tile:focus-visible::after{opacity:1}
+.tile figcaption,.tile .cap2{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;color:#fff;font:italic 500 19px var(--serif);transform:translateY(16px);opacity:0;transition:transform .5s,opacity .5s}
+.tile:hover .cap2,.tile:focus-visible .cap2{transform:none;opacity:1}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+.insta{background:linear-gradient(150deg,#173d3b,#0f2422);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;border-radius:22px;border:1px solid rgba(185,155,104,.4);transition:transform .4s}
+.insta:hover{transform:translateY(-4px)}
+.insta svg{width:34px;height:34px;stroke:#d8bb86;fill:none;stroke-width:1.6}
+.insta b{font:500 22px/1.15 var(--serif)}
+.insta span{font-size:14px;color:#d8bb86}
+@media(max-width:600px){.stage{--cw:74vw}.dish p{display:none}.insta b{font-size:18px}.insta{padding:16px}}
+@media(max-width:760px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(140px,40vw,220px)}.w2.m1{grid-column:span 1}}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,24,23,.94);display:grid;grid-template-rows:1fr auto;align-items:center;justify-items:center;padding:60px 16px 24px;opacity:0;pointer-events:none;transition:opacity .4s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:min(1100px,100%);max-height:78vh;border-radius:18px;object-fit:contain;transform:scale(.96);transition:transform .5s}
+.lb.open img{transform:none}
+.lb p{color:#f6e3c0;font:italic 500 20px var(--serif);margin-top:16px;text-align:center}
+.lb button{position:absolute;width:52px;height:52px;border-radius:50%;border:1px solid rgba(216,187,134,.6);background:rgba(15,36,34,.6);color:#fff;font-size:20px;cursor:pointer}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%}.lb .nx{right:16px;top:50%}
+
+/* contact */
+#contact{background:var(--card)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px)}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.info{display:grid;gap:22px;margin-top:32px}
+.info b{display:block;font-size:14px;color:var(--gold);font-weight:500;margin-bottom:4px}
+.info a{text-decoration:none;border-bottom:1px solid var(--line)}
+form{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,36px);display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font-size:14px;color:var(--soft)}
+input,select,textarea{font:16px var(--sans);color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+form h3{font-size:28px}
+form .note{font-size:14px;color:var(--soft)}
+@media(max-width:480px){form{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#0f2422;color:#d9d1c1;padding:56px max(5vw,16px) 40px;text-align:center}
+footer img{width:84px;height:84px;border-radius:50%;margin:0 auto 18px;box-shadow:0 0 0 2px var(--gold),0 0 0 6px rgba(185,155,104,.3)}
+footer .tag{font:italic 500 clamp(24px,3vw,32px) var(--serif);color:#fff}
+footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25);animation:pulse 2.6s infinite}
+.wa svg{width:30px;height:30px;fill:#fff}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+.draw{display:block;height:1px;background:var(--gold);width:120px;margin-top:22px;transform-origin:left}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <a class="brand" href="#top" aria-label="Aareli Resort home"><img src="img/logo-circle.png" alt="Aareli Resort logo"><span><b>AARELI</b><small>Resort · Diveagar</small></span></a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav">
+    <a href="#story">Our story</a><a href="#stay">The stay</a><a href="#pool">The pool</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a>
+    <a class="btn gold" href="#contact">Enquire now</a>
+  </nav>
+</header>
+
+<main>
+<section id="top">
+  <svg id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <div class="kicker">A hideaway by the Konkan coast</div>
+      <h1 id="h1">Your coastal <em id="rot">escape</em> begins here.</h1>
+      <p id="hp">21 premium rooms, a glowing optical fibre pool and authentic Malvani seafood, just one minute from the sea at Diveagar.</p>
+      <div class="hero-cta" id="hc">
+        <a class="btn gold" href="#contact">Plan your stay</a>
+        <a class="btn ghost" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20I%20would%20like%20to%20enquire%20about%20a%20stay." target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+      <div class="rating" id="hr"><span><b>21</b>rooms</span><i></i><span><b>1</b>min to the sea</span><i></i><span><b>3</b>meals a day</span></div>
+    </div>
+    <div class="hero-art" id="art">
+      <svg class="hline" viewBox="0 0 448 553" preserveAspectRatio="none" aria-hidden="true"><path id="archLine" d="M2 551 V226 A222 222 0 0 1 446 226 V551 Z"/></svg>
+      <div class="harch" id="harch">
+        <img class="on" src="img/balcony.webp" alt="Garden corridor at Aareli">
+        <img src="img/pool-night.webp" alt="The optical fibre pool at night">
+        <img src="img/thali.webp" alt="Aareli Special Fish Thali">
+      </div>
+      <div class="cap"><div><b id="capT">Slow mornings</b><br><span id="capS">Garden corridors under the palms</span></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i></div></div>
+      <div class="seal"><svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66 66 m-56 0 a56 56 0 1 1 112 0 a56 56 0 1 1 -112 0"/></defs><text><textPath href="#circ">AARELI RESORT · DIVEAGAR · KONKAN ·</textPath></text></svg><img src="img/logo-circle.png" alt=""></div>
+      <div class="pill"><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#173d3b"/><g fill="#8fd8de"><circle cx="10" cy="14" r="1.6"/><circle cx="17" cy="10" r="1.2"/><circle cx="24" cy="15" r="1.8"/><circle cx="13" cy="22" r="1.2"/><circle cx="21" cy="23" r="1.5"/></g></svg><div><b>Fibre optic pool</b><span>Glows after sunset</span></div></div>
+    </div>
+  </div>
+  <div class="cue"><span>Scroll to explore</span><i></i></div>
+</section>
+<section id="facts" class="band" aria-label="Aareli at a glance">
+  <div class="wrap facts">
+    <div class="fact"><b data-count="21">21</b><span>Premium guest rooms</span></div>
+    <div class="fact"><b data-count="1">1</b><span>Minute walk to the sea</span></div>
+    <div class="fact"><b>Fibre</b><span>Optic concept swimming pool</span></div>
+    <div class="fact"><b data-count="3">3</b><span>Malvani meals a day at The Lion's Table</span></div>
+  </div>
+</section>
+
+<section id="story" class="band">
+  <div class="wrap split">
+    <div>
+      <div class="kicker r">Welcome to Aareli</div>
+      <h2 class="r">A little paradise.<br><em>A lot of memories.</em></h2>
+      <span class="draw"></span>
+      <p class="lead r" style="margin-top:26px">Some places make you feel away from it all. Aareli is one of them.</p>
+      <p class="r">Set in the coastal village of Diveagar, Aareli Resort is an invitation to slow down, breathe in the sea air and enjoy the simple pleasure of being together. Come for a change of pace. Leave with stories worth keeping.</p>
+      <p class="sig r">Come as Guests, Leave as Family.</p>
+      <a class="btn line r" href="#contact">Come experience it</a>
+    </div>
+    <div class="arch" id="archA"><img src="img/balcony.webp" alt="Marble corridor at Aareli lined with plants, looking out over coconut palms" loading="lazy"></div>
+  </div>
+</section>
+
+<section id="stay">
+  <div class="bg" id="stayBg"></div>
+  <div class="wrap">
+    <div class="kicker">The stay</div>
+    <h2 class="r">Feel at ease.<br><em>Feel at home.</em></h2>
+    <p class="lead r">Whether it's a family break, a weekend with friends or a little time just for yourself, settle into one of 21 calm, comfortable rooms made for slowing down.</p>
+    <div class="chips r"><span>21 premium rooms</span><span>1 minute from the sea</span><span>Family and group friendly</span><span>In-house restaurant</span></div>
+    <a class="btn gold r" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20Please%20share%20room%20availability%20and%20rates." target="_blank" rel="noopener">Ask for rates and availability</a>
+  </div>
+</section>
+
+<section id="pool" class="band">
+  <canvas id="fibre" aria-hidden="true"></canvas>
+  <div class="wrap split">
+    <div>
+      <div class="kicker r">Our signature attraction</div>
+      <h2 class="r">Dive into<br><em>the extraordinary.</em></h2>
+      <p class="lead r" style="margin-top:22px">Our Optical Fibre Concept Swimming Pool lights up after sunset like a sky full of stars under the water. A splash by day, pure magic by night.</p>
+      <a class="btn gold r" style="margin-top:30px" href="#contact">Ask us about the pool</a>
+    </div>
+    <div class="pool-frame" id="poolF"><img src="img/pool-night.webp" alt="Aareli's swimming pool at night, glowing with fibre-optic lights" loading="lazy"><div class="day" id="poolDay"></div><span class="pool-tag" id="poolTag">Scroll to watch the lights come on</span></div>
+  </div>
+</section>
+
+<section id="dining" class="band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <div class="lion r"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="#b99b68"/><circle cx="24" cy="24" r="18" fill="none" stroke="#b99b68" stroke-dasharray="2 3"/><path d="M15 30c2-7 6-11 11-11 4 0 7 3 7 7v6h-4v-4h-8l-2 4h-4z" fill="#b99b68"/></svg><div class="kicker" style="margin:0">The Lion's Table, by Aareli</div></div>
+        <h2 class="r">Coastal flavours.<br><em>Royal welcome.</em></h2>
+        <p class="lead r" style="margin-top:18px">Fresh Paplet and Surmai, slow-cooked handis and the Aareli Special Fish Thali, cooked the Malvani way.</p>
+      </div>
+      <div class="hours r"><div><b>Breakfast</b><span>8:30 to 10:30 AM</span></div><div><b>Lunch</b><span>12:30 to 2:30 PM</span></div><div><b>Dinner</b><span>7:00 to 10:30 PM</span></div></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="rail" id="rail" tabindex="0" aria-label="Signature dishes, use left and right arrow keys"></div>
+    </div>
+    <div class="rail-nav"><button id="prev" aria-label="Previous dish">←</button><button id="next" aria-label="Next dish">→</button>
+      <div class="prog" id="prog"></div><span id="dishName"></span>
+      <a class="btn line" style="margin-left:auto" href="https://wa.me/919607642121?text=Hello!%20I%20would%20like%20to%20reserve%20a%20table%20at%20The%20Lion's%20Table." target="_blank" rel="noopener">Reserve a table</a></div>
+  </div>
+</section>
+
+<section id="gallery" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div><div class="kicker r">A glimpse of Aareli</div>
+      <h2 class="r">Moments worth <em>looking forward to.</em></h2></div>
+      <p class="lead r" style="max-width:40ch">Tap any photo to see it full screen.</p>
+    </div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><img id="lbImg" alt=""><p id="lbCap"></p><button class="x" id="lbX" aria-label="Close">✕</button><button class="pv" id="lbP" aria-label="Previous photo">←</button><button class="nx" id="lbN" aria-label="Next photo">→</button></div>
+
+<section id="contact" class="band">
+  <div class="wrap cgrid">
+    <div>
+      <div class="kicker r">Let's plan your getaway</div>
+      <h2 class="r">Your next beautiful <em>memory starts here.</em></h2>
+      <div class="info">
+        <div class="r"><b>Find us</b>Aareli Resort, Diveagar (Talani Pakhadi), Taluka Shriwardhan, District Raigad, Maharashtra<br><a href="https://www.google.com/maps/search/?api=1&query=Aareli+Resort+Diveagar+Maharashtra" target="_blank" rel="noopener">Open in Google Maps ↗</a></div>
+        <div class="r"><b>Bookings and enquiries</b><a href="tel:+919607652121">+91 96076 52121</a> · <a href="tel:+919607642121">+91 96076 42121</a></div>
+        <div class="r"><b>Kitchen hours</b>Breakfast 8:30 to 10:30 AM · Lunch 12:30 to 2:30 PM · Dinner 7:00 to 10:30 PM</div>
+      </div>
+    </div>
+    <form id="f" class="r">
+      <h3 class="full">Send an enquiry</h3>
+      <label class="full">Your name<input id="fn" name="name" autocomplete="name" required></label>
+      <label>Check-in<input id="fd" name="checkin" type="date"></label>
+      <label>Nights<select id="fnights" name="nights"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option></select></label>
+      <label>Guests<select id="fg" name="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5 to 10</option><option>Group of 10+</option></select></label>
+      <label>Occasion<select id="fo" name="occasion"><option>Holiday</option><option>Family trip</option><option>Celebration</option><option>Corporate event</option></select></label>
+      <label class="full">Message<textarea id="fm" name="message" placeholder="Anything we should know?"></textarea></label>
+      <a class="btn gold full" id="send" href="https://wa.me/919607642121" target="_blank" rel="noopener" style="justify-content:center">Send on WhatsApp</a>
+      <p class="note full">Opens WhatsApp with your details filled in. We usually reply within a few hours.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo-circle.png" alt="Aareli Resort logo">
+  <p class="tag">Come as Guests, Leave as Family.</p>
+  <small>© 2026 Aareli Resort · Diveagar, Maharashtra · +91 96076 52121</small>
+</footer>
+
+<a class="wa" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!" target="_blank" rel="noopener" aria-label="Chat with Aareli Resort on WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.6-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.8.8.6-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg></a>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- Hero scene ---------- */
+const W=1440;
+const wave=(y,amp,n,h)=>{let d=`M0 ${y}`;const step=W/n;for(let i=0;i<=n*16;i++){const x=i*step/8;d+=` L${x.toFixed(1)} ${(y+Math.sin(x/(W/n)*Math.PI*2)*amp).toFixed(1)}`}return d+` L${W*2} ${h} L0 ${h}Z`};
+const crest=(y,amp,n)=>{let d=`M0 ${y}`;const step=W/n;for(let i=1;i<=n*16;i++){const x=i*step/8;d+=` L${x.toFixed(1)} ${(y+Math.sin(x/(W/n)*Math.PI*2)*amp).toFixed(1)}`}return d};
+const palm=(x,y,s,lean,delay)=>{
+  const tx=x+lean*s, ty=y-300*s;
+  const trunk=`M${x-9*s} ${y} Q${x+lean*.4*s} ${y-160*s} ${tx-4*s} ${ty} L${tx+5*s} ${ty} Q${x+lean*.45*s+10*s} ${y-150*s} ${x+9*s} ${y}Z`;
+  let rings='';for(let k=1;k<9;k++){const t=k/9,px=(1-t)**2*x+2*(1-t)*t*(x+lean*.4*s)+t*t*tx,py=(1-t)**2*y+2*(1-t)*t*(y-160*s)+t*t*ty;rings+=`<path d="M${px-8*s} ${py} q${8*s} ${4*s} ${16*s} 0" stroke="#24423e" stroke-width="${1.4*s}" fill="none"/>`}
+  const ang=[-165,-140,-115,-90,-65,-40,-15,-195,8];
+  const fr=ang.map((a,i)=>{const L=(125+(i%3)*28)*s,r=a*Math.PI/180,ex=tx+Math.cos(r)*L,ey=ty+Math.sin(r)*L*.5+48*s,cx=tx+Math.cos(r)*L*.5,cy=ty-36*s;
+    return `<path d="M${tx} ${ty} Q${cx} ${cy-14*s} ${ex} ${ey} Q${cx+8*s} ${cy+18*s} ${tx} ${ty}Z"/><path d="M${tx} ${ty} Q${cx} ${cy-6*s} ${ex} ${ey}" stroke="#1d3a37" stroke-width="${1.2*s}" fill="none"/>`}).join('');
+  return `<g class="palm" fill="#0e2624">${`<path d="${trunk}"/>`}${rings}<g class="fronds" style="animation-delay:${delay}s">${fr}<circle cx="${tx-6*s}" cy="${ty+10*s}" r="${7*s}" fill="#3b2a1a"/><circle cx="${tx+6*s}" cy="${ty+12*s}" r="${7*s}" fill="#4a3420"/></g></g>`};
+const cloud=(x,y,s,o,dur,delay)=>`<g class="cloud" style="animation-duration:${dur}s;animation-delay:${delay}s"><g transform="translate(${x} ${y}) scale(${s})" fill="#fbe0c2" opacity="${o}"><ellipse cx="0" cy="0" rx="90" ry="22"/><ellipse cx="-30" cy="-14" rx="44" ry="24"/><ellipse cx="26" cy="-18" rx="52" ry="30"/><ellipse cx="70" cy="-4" rx="36" ry="18"/></g></g>`;
+let glints='';for(let i=0;i<46;i++){const near=Math.random()<.5,x=near?930+Math.random()*160:Math.random()*W;glints+=`<ellipse class="twinkle" cx="${x.toFixed(0)}" cy="${(592+Math.random()*130).toFixed(0)}" rx="${(5+Math.random()*(near?30:14)).toFixed(0)}" ry="1.4" fill="#ffe7b8" style="animation-delay:${(Math.random()*3).toFixed(2)}s"/>`}
+let rays='';for(let i=0;i<24;i++){const a=i*15*Math.PI/180;rays+=`<path d="M${1010+Math.cos(a)*100} ${560+Math.sin(a)*100} L${1010+Math.cos(a+.05)*420} ${560+Math.sin(a+.05)*420} L${1010+Math.cos(a-.05)*420} ${560+Math.sin(a-.05)*420}Z"/>`}
+const birds=[[0,200,1],[-6,230,.8],[-12,180,.7],[-18,250,.9],[-24,215,.6]].map(([d,y,s])=>`<g class="bird" style="animation-delay:${d}s"><path d="M0 ${y}q${10*s} ${-9*s} ${20*s} 0q${10*s} ${-9*s} ${20*s} 0" stroke="#2c3a2f" stroke-width="2" fill="none"/></g>`).join('');
+$('scene').innerHTML=`
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12302e"/><stop offset=".3" stop-color="#3f5a52"/><stop offset=".55" stop-color="#b9785a"/><stop offset=".7" stop-color="#e59a68"/><stop offset=".8" stop-color="#f5c98e"/></linearGradient>
+ <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9a98"/><stop offset=".5" stop-color="#2f7f86"/><stop offset="1" stop-color="#173d3b"/></linearGradient>
+ <linearGradient id="path" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".75"/><stop offset="1" stop-color="#ffe2b0" stop-opacity="0"/></linearGradient>
+ <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ead2a4"/><stop offset="1" stop-color="#b99b68"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#ffe2b0" stop-opacity=".95"/><stop offset=".4" stop-color="#f7b878" stop-opacity=".35"/><stop offset="1" stop-color="#f7b878" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="far"><rect width="1440" height="900" fill="url(#sky)"/>
+<g data-d="6">${cloud(300,170,1.3,.35,140,-40)}${cloud(700,120,.9,.25,170,-110)}${cloud(1100,250,1.1,.4,120,-70)}${cloud(150,320,.7,.3,150,-20)}</g>
+<g id="sun" data-d="10"><g id="rays" fill="#ffe2b0" opacity=".045">${rays}</g><circle cx="1010" cy="560" r="300" fill="url(#glow)"/><circle cx="1010" cy="560" r="80" fill="#fde7bd"/><circle cx="1010" cy="560" r="80" fill="none" stroke="#fff3d6" stroke-opacity=".6" stroke-width="3"/></g>
+<g data-d="14"><path d="M0 590 Q140 520 300 548 T620 540 T900 560 T1180 538 T1440 552 V600 H0Z" fill="#7d8a74" opacity=".45"/>
+<path d="M0 588 Q220 552 430 572 T820 566 T1440 574 V600 H0Z" fill="#53695c" opacity=".7"/></g>
+<rect y="582" width="1440" height="318" fill="url(#sea)"/>
+<path d="M930 584 L1090 584 L1180 760 L840 760Z" fill="url(#path)" opacity=".5"/>
+<g id="glints">${glints}</g>
+<g class="boat" data-d="18"><path d="M420 612 h52 l-8 9 h-36z" fill="#1c302d"/><path d="M446 610 V560 L470 606Z" fill="#f6f3eb" opacity=".9"/><path d="M444 610 V572 L426 606Z" fill="#e7d5b3" opacity=".85"/></g>
+<g id="waves" data-d="22">
+ <g class="wave" style="animation-duration:40s"><path d="${wave(640,5,6,900)}" fill="#3a8a8a" opacity=".6"/></g>
+ <g class="wave" style="animation-duration:28s"><path d="${wave(688,8,5,900)}" fill="#2f7f86" opacity=".8"/><path d="${crest(688,8,5)}" stroke="#bfe4e0" stroke-opacity=".35" stroke-width="2" fill="none"/></g>
+ <g class="wave" style="animation-duration:18s"><path d="${wave(740,11,4,900)}" fill="#256b70"/><path d="${crest(740,11,4)}" stroke="#d9f0ec" stroke-opacity=".45" stroke-width="2.5" fill="none"/></g>
+</g></g>
+<g data-d="8">${birds}</g>
+<g data-d="30">
+ <path id="beach" d="M0 800 Q360 758 760 788 T1440 768 V900 H0Z" fill="url(#sand)"/>
+ <path d="M0 860 Q400 830 820 850 T1440 838 V900 H0Z" fill="#a88b5c" opacity=".35"/>
+ <g class="wave" style="animation-duration:12s"><path d="${wave(790,6,8,800)}" fill="#f6f3eb" opacity=".75"/></g>
+ <path class="foam" d="M0 806 Q360 774 760 800 T1440 782" stroke="#fffaf0" stroke-opacity=".6" stroke-width="2" fill="none"/>
+</g>
+<g id="palms" data-d="44">${palm(-30,915,.85,75,0)}${palm(1240,915,.95,45,-1.6)}${palm(1385,905,1.25,-85,-.8)}</g>`;
+const scene=$('scene');const fit=()=>scene.setAttribute('viewBox',innerWidth/innerHeight<.9?'760 0 680 900':'0 0 1440 900');addEventListener('resize',fit);fit();
+/* ---------- Realistic sea and sky (WebGL) ---------- */
+{
+const cv=document.createElement('canvas');cv.id='sea';cv.setAttribute('aria-hidden','true');
+const gl=cv.getContext('webgl',{antialias:false,alpha:false,preserveDrawingBuffer:false});
+if(gl){
+$('top').insertBefore(cv,$('scene'));
+const vs=`attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+const fs=`precision highp float;
+uniform vec2 R;uniform float T;uniform vec2 M;uniform float SX;
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+float fbm(vec2 p){float v=0.,a=.5;mat2 m=mat2(1.6,1.2,-1.2,1.6);for(int i=0;i<5;i++){v+=a*noise(p);p=m*p;a*=.5;}return v;}
+vec3 SUN;
+vec3 sky(vec3 d,bool cl){
+ float y=max(d.y,0.);
+ vec3 hor=vec3(1.,.58,.32),mid=vec3(.66,.38,.36),zen=vec3(.04,.17,.18);
+ vec3 c=mix(hor,mid,smoothstep(0.,.07,y));c=mix(c,zen,smoothstep(.05,.30,y));
+ float s=max(dot(d,SUN),0.);
+ c+=vec3(1.,.55,.3)*pow(s,6.)*.45+vec3(1.,.78,.5)*pow(s,60.)*.6;
+ c+=vec3(1.,.95,.82)*smoothstep(.9990,.9994,s)*1.6;
+ if(cl&&d.y>.004){
+  vec2 q=d.xz/(d.y+.06)*.55+vec2(T*.012,0.);
+  float n=fbm(q*1.3)+.5*fbm(q*3.1-T*.02);
+  float c1=smoothstep(.72,1.15,n)*smoothstep(.0,.08,d.y)*(1.-smoothstep(.3,.6,d.y));
+  vec3 cc=mix(vec3(.40,.27,.34),vec3(1.,.66,.42),clamp(pow(s,3.)*1.2+.12,0.,1.));
+  cc+=vec3(1.,.8,.55)*pow(s,20.)*.6*smoothstep(.75,.95,n);
+  c=mix(c,cc,c1*.85);
+ }
+ return c;
+}
+float wav(vec2 p){
+ float h=0.;float t=T*.9;
+ h+=.28*sin(dot(p,vec2(.12,1.))*.55+t*1.0);
+ h+=.18*sin(dot(p,vec2(-.35,.94))*.9+t*1.3);
+ h+=.11*sin(dot(p,vec2(.6,.8))*1.6+t*1.7);
+ h+=.06*sin(dot(p,vec2(-.8,.6))*2.9+t*2.3);
+ h+=.16*(fbm(p*.35+vec2(t*.15,t*.35))-.5);
+ h+=.05*(noise(p*2.2-vec2(0.,t*.9))-.5);
+ return h;
+}
+void main(){
+ vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;
+ SUN=normalize(vec3(SX,.045,1.));
+ vec3 ro=vec3(M.x*.6,2.2,0.);
+ vec3 d=normalize(vec3(uv.x+M.x*.02,uv.y+.13+M.y*.01,1.35));
+ vec3 c;
+ float hx=d.x/d.z;
+ float hill1=.016+.028*fbm(vec2(hx*2.2+3.,1.))*smoothstep(-.9,-.1,hx)+.01*fbm(vec2(hx*6.,2.));
+ float hill2=.008+.012*fbm(vec2(hx*4.+9.,5.));
+ if(d.y>=0.){
+  c=sky(d,true);
+  vec3 hz=sky(vec3(d.x,.004,d.z),false);
+  if(d.y<hill1)c=mix(vec3(.30,.30,.28),hz,.55);
+  if(d.y<hill2)c=mix(vec3(.20,.24,.22),hz,.35);
+ }else{
+  float t=-ro.y/d.y;vec3 p=ro+d*t;
+  float e=.02+t*.004;
+  float h0=wav(p.xz);
+  vec3 n=normalize(vec3(h0-wav(p.xz+vec2(e,0.)),e,h0-wav(p.xz+vec2(0.,e))));
+  n=normalize(mix(n,vec3(0,1,0),smoothstep(20.,140.,t)));
+  vec3 r=reflect(d,n);r.y=abs(r.y);
+  float fr=.02+.98*pow(1.-clamp(dot(-d,n),0.,1.),5.);
+  vec3 deep=vec3(.01,.13,.14),sh=vec3(.05,.40,.40);
+  vec3 w=mix(deep,sh,clamp(h0*1.6+.3,0.,1.)*.55);
+  w+=vec3(.9,.5,.3)*.06*pow(max(dot(d,SUN),0.),4.);
+  c=mix(w,sky(r,false)*.85,clamp(fr,0.,1.)*.75);
+  float sp=pow(max(dot(r,SUN),0.),220.);
+  c+=vec3(1.,.82,.55)*sp*3.5;
+  float gl2=pow(max(dot(r,SUN),0.),18.)*.35;
+  c+=vec3(1.,.6,.35)*gl2;
+  vec3 hz=sky(vec3(d.x,.004,d.z),false);
+  c=mix(c,hz,(1.-exp(-t*.0035))*.85);
+ }
+ c=1.-exp(-c*1.25);
+ c=pow(c,vec3(.95));c=mix(vec3(dot(c,vec3(.299,.587,.114))),c,1.3);
+ vec2 q=gl_FragCoord.xy/R;c*=.72+.28*pow(16.*q.x*q.y*(1.-q.x)*(1.-q.y),.18);
+ c+=(hash(gl_FragCoord.xy+T)-.5)*.018;
+ gl_FragColor=vec4(c,1.);
+}`;
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o};
+try{
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const uR=gl.getUniformLocation(pr,'R'),uT=gl.getUniformLocation(pr,'T'),uM=gl.getUniformLocation(pr,'M'),uS=gl.getUniformLocation(pr,'SX');
+let mx=0,my=0,tx=0,ty=0,vis=true,t0=performance.now();
+const scale=()=>Math.min(devicePixelRatio,1.5)*(innerWidth<700?.6:.75);
+const rs=()=>{const s=scale();cv.width=Math.round(cv.clientWidth*s);cv.height=Math.round(cv.clientHeight*s);gl.viewport(0,0,cv.width,cv.height)};
+const seaRO=new ResizeObserver(rs);seaRO.observe(cv);
+$('top').addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
+const seaIO=new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!reduce)requestAnimationFrame(frame)});seaIO.observe(cv);
+function frame(now){
+ mx+=(tx-mx)*.04;my+=(ty-my)*.04;
+ gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,(now-t0)/1000+20);gl.uniform2f(uM,mx,-my);
+ gl.uniform1f(uS,cv.clientWidth/cv.clientHeight<.9?.06:.07);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+ if(vis&&!reduce)requestAnimationFrame(frame);
+}
+rs();requestAnimationFrame(frame);
+$('far').style.display='none';document.body.classList.add('gl');
+}catch(err){cv.remove();console.warn(err)}
+}
+}
+
+/* hero photo slides */
+const slides=[...document.querySelectorAll('#harch img')],dots=[...document.querySelectorAll('#dots i')],caps=[['Slow mornings','Garden corridors under the palms'],['Starlit swims','The optical fibre pool after sunset'],['Konkan on a plate','The Aareli Special Fish Thali']];let si=0;
+if(!reduce)setInterval(()=>{slides[si].classList.remove('on');dots[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on');dots[si].classList.add('on');$('capT').textContent=caps[si][0];$('capS').textContent=caps[si][1]},4800);
+
+/* ---------- Data-driven sections ---------- */
+const dishes=[['thali','Aareli Special Fish Thali','Fish fry, curry, prawns, rice, bhakri and sol kadhi on one plate.','Chef\u2019s signature'],['pomfret','Paplet Rava Fry','Whole pomfret in a crisp rava coat, fried the Konkan way.','Fresh catch'],['surmai-curry','Surmai Curry','Kingfish simmered in a coconut and kokum Malvani gravy.','Malvani classic'],['chicken-handi','Chicken Handi','Slow-cooked in a copper handi with roasted spices.','Slow cooked'],['paneer','Paneer Specials','Kolhapuri, Lababdar, Ghotala and more for the veg table.','Vegetarian'],['sol-kadhi','Sol Kadhi','Cool kokum and coconut milk, the Konkan way to end a meal.','Konkan cooler']];
+$('rail').innerHTML=dishes.map(([i,n,d,t])=>`<article class="dish"><img src="img/${i}.webp" alt="${n}" loading="lazy"><div class="t"><span class="tag">${t}</span><h3>${n}</h3><p>${d}</p></div></article>`).join('');
+$('prog').innerHTML=dishes.map((d,i)=>`<i role="button" tabindex="0" aria-label="Show ${d[1]}"></i>`).join('');
+const gal=[['pool-night','The fibre optic pool at night','w2 h2'],['balcony','Garden corridor','h2'],['thali','Aareli Special Fish Thali',''],['pomfret','Paplet rava fry',''],['resort-night','Aareli after sunset','w2'],['sol-kadhi','Sol kadhi',''],['insta','',''],['surmai-curry','Surmai curry',''],['chicken-handi','Chicken handi',''],['paneer','Paneer specials','w2']];
+const photos=gal.filter(g=>g[0]!=='insta');
+$('bento').innerHTML=gal.map(([i,a,c])=>i==='insta'?`<a class="insta" href="https://www.instagram.com/aareli_resort/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><div><b>More moments on Instagram</b><br><span>@aareli_resort ↗</span></div></a>`:`<button class="tile ${c}" data-p="${photos.findIndex(p=>p[0]===i)}" aria-label="Open photo: ${a}"><img src="img/${i}.webp" alt="${a}" loading="lazy"><span class="cap2">${a}</span></button>`).join('');
+
+/* ---------- Dish carousel: depth, autoplay, progress ---------- */
+{
+const rail=$('rail'),stage=$('stage'),cards=[...rail.children],bars=[...$('prog').children],DUR=5000;let cur=-1,timer=0,paused=false;
+stage.style.setProperty('--dur',DUR+'ms');
+const go=(i,smooth=true)=>{i=(i+cards.length)%cards.length;const c=cards[i];rail.scrollTo({left:c.offsetLeft-(rail.clientWidth-c.offsetWidth)/2,behavior:smooth?'smooth':'auto'})};
+const setActive=i=>{if(i===cur)return;cur=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));bars.forEach((b,k)=>{b.classList.toggle('done',k<i);b.classList.remove('on')});void bars[i].offsetWidth;bars[i].classList.add('on');$('dishName').textContent=dishes[i][1];restart()};
+const restart=()=>{clearTimeout(timer);if(!paused&&!reduce)timer=setTimeout(()=>go(cur+1),DUR)};
+let raf=0;const paint=()=>{raf=0;const mid=rail.scrollLeft+rail.clientWidth/2;let best=0,bd=1e9;cards.forEach((c,k)=>{const d=(c.offsetLeft+c.offsetWidth/2-mid)/c.offsetWidth,a=Math.min(Math.abs(d),2);if(Math.abs(d)<bd){bd=Math.abs(d);best=k}if(!reduce)c.style.transform=`translateZ(${-a*120}px) rotateY(${Math.max(-1,Math.min(1,d))*-14}deg) scale(${1-a*.08})`;c.style.opacity=1-a*.28});setActive(best)};
+rail.addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(paint)},{passive:true});
+let first=true;const carRO=new ResizeObserver(()=>{const k=first?1:cur;first=false;go(k,false);paint()});carRO.observe(rail);
+cards.forEach((c,k)=>c.addEventListener('click',()=>go(k)));
+bars.forEach((b,k)=>{b.addEventListener('click',()=>go(k));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(k)}})});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+const pause=v=>{paused=v;stage.classList.toggle('paused',v);if(v)clearTimeout(timer);else restart()};
+stage.addEventListener('pointerenter',()=>pause(true));stage.addEventListener('pointerleave',()=>pause(false));
+const carIO=new IntersectionObserver(es=>pause(!es[0].isIntersecting));carIO.observe(stage);
+paint();
+}
+
+/* ---------- Gallery lightbox ---------- */
+{
+const lb=$('lb'),im=$('lbImg'),cap=$('lbCap');let cur=0,last=null;
+const open=i=>{cur=(i+photos.length)%photos.length;im.src=`img/${photos[cur][0]}.webp`;im.alt=photos[cur][1];cap.textContent=photos[cur][1];if(!lb.classList.contains('open')){last=document.activeElement;lb.classList.add('open');$('lbX').focus()}};
+const close=()=>{lb.classList.remove('open');last&&last.focus()};
+$('bento').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)open(+t.dataset.p)});
+$('lbX').onclick=close;$('lbP').onclick=()=>open(cur-1);$('lbN').onclick=()=>open(cur+1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')open(cur+1);if(e.key==='ArrowLeft')open(cur-1)});
+let sx=0;lb.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});lb.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)open(cur+(dx<0?1:-1))});
+}
+
+/* ---------- Nav ---------- */
+const hdr=$('hdr'),nav=$('nav'),mb=$('menuBtn');
+const onScroll=()=>hdr.classList.toggle('solid',scrollY>60);addEventListener('scroll',onScroll,{passive:true});onScroll();
+mb.addEventListener('click',()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'});
+nav.addEventListener('click',e=>{if(e.target.tagName==='A'){nav.classList.remove('open');mb.textContent='Menu';mb.setAttribute('aria-expanded',false)}});
+
+/* ---------- Enquiry → WhatsApp ---------- */
+const f=$('f'),send=$('send');
+const build=()=>{const g=id=>$(id).value.trim();const lines=['Hello Aareli Resort!',g('fn')&&`Name: ${g('fn')}`,g('fd')&&`Check-in: ${g('fd')}`,`Nights: ${g('fnights')}`,`Guests: ${g('fg')}`,`Occasion: ${g('fo')}`,g('fm')&&`Message: ${g('fm')}`].filter(Boolean);send.href='https://wa.me/919607642121?text='+encodeURIComponent(lines.join('\n'))};
+f.addEventListener('input',build);f.addEventListener('change',build);f.addEventListener('submit',e=>e.preventDefault());build();
+
+/* ---------- Fibre optic stars on canvas ---------- */
+const cv=$('fibre'),cx=cv.getContext('2d');let pts=[],lit={v:0};
+const size=()=>{const r=cv.getBoundingClientRect();cv.width=r.width*devicePixelRatio;cv.height=r.height*devicePixelRatio;pts=Array.from({length:Math.round(r.width*r.height/9000)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,p:Math.random()*6.28,s:.6+Math.random()*1.8}))};
+const ro=new ResizeObserver(size);ro.observe(cv);
+const draw=t=>{cx.clearRect(0,0,cv.width,cv.height);for(const q of pts){const a=(.35+.65*Math.abs(Math.sin(t/900+q.p)))*lit.v;cx.fillStyle=`rgba(143,216,222,${a})`;cx.beginPath();cx.arc(q.x,q.y,q.s*devicePixelRatio,0,6.28);cx.fill()}if(!reduce)requestAnimationFrame(draw)};
+requestAnimationFrame(draw);
+
+/* ---------- GSAP motion ---------- */
+if(window.gsap&&!reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  // split headline into words
+  const h1=$('h1');h1.innerHTML=h1.innerHTML.replace(/(<em[^>]*>.*?<\/em>|[^\s<]+)/g,'<span class="w"><span>$1</span></span>');
+  const tl=gsap.timeline({defaults:{ease:'power3.out'}});
+  tl.from('#sun',{y:160,duration:2.4,ease:'power2.out'},0)
+    .from('#waves',{y:70,opacity:0,duration:1.6},.2)
+    .from('#palms .palm',{y:140,stagger:.15,duration:1.4},.3)
+    .from('.hero-copy .kicker',{opacity:0,x:-20,duration:.8},.6)
+    .from('#h1 .w>span',{yPercent:110,stagger:.08,duration:1},.7)
+    .from(['#hp','#hc','#hr'],{opacity:0,y:24,stagger:.15,duration:.9},1.3)
+    .from('#harch',{clipPath:'inset(100% 0 0 0)',duration:1.6,ease:'power3.inOut'},.6)
+    .fromTo('#archLine',{strokeDasharray:1700,strokeDashoffset:1700},{strokeDashoffset:0,duration:2.2,ease:'power2.inOut'},1)
+    .from('.seal',{scale:0,rotate:-120,duration:1.2,ease:'back.out(1.6)'},1.6)
+    .from('.pill',{opacity:0,x:40,duration:1},1.9)
+    .from('.cap',{opacity:0,y:16,duration:.8},2)
+    .from('header',{y:-80,opacity:0,duration:.9},1.1);
+  // rotating word
+  const words=['escape','retreat','feast','celebration'];let wi=0;const rot=$('rot');
+  gsap.delayedCall(4,function cyc(){wi=(wi+1)%words.length;gsap.to(rot,{yPercent:-100,opacity:0,duration:.45,ease:'power2.in',onComplete:()=>{rot.textContent=words[wi];gsap.fromTo(rot,{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:.6,ease:'power3.out'})}});gsap.delayedCall(3.2,cyc)});
+  // pointer and tilt parallax
+  const layers=[...document.querySelectorAll('#scene [data-d]')].map(el=>({el,d:+el.dataset.d,x:gsap.quickTo(el,'x',{duration:1.2,ease:'power3'}),y:gsap.quickTo(el,'y',{duration:1.2,ease:'power3'})}));
+  const ax=gsap.quickTo('#art','x',{duration:1.4,ease:'power3'}),ay=gsap.quickTo('#art','y',{duration:1.4,ease:'power3'});
+  const move=(nx,ny)=>{layers.forEach(l=>{l.x(-nx*l.d);l.y(-ny*l.d*.4)});ax(nx*14);ay(ny*10)};
+  $('top').addEventListener('pointermove',e=>move(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5));
+  // hero parallax on scroll
+  const hs={trigger:'#top',start:'top top',end:'bottom top',scrub:true};
+  gsap.to('#scene',{yPercent:12,scrollTrigger:hs});
+  gsap.to('.hero-copy',{y:-120,opacity:0,scrollTrigger:hs});
+  gsap.to('#art',{yPercent:-18,scrollTrigger:hs});
+  // reveals
+  ScrollTrigger.batch('.r',{start:'top 88%',once:true,onEnter:b=>gsap.from(b,{opacity:0,y:40,stagger:.1,duration:1,ease:'power3.out'})});
+  gsap.utils.toArray('.draw').forEach(el=>gsap.from(el,{scaleX:0,duration:1.2,ease:'power2.inOut',scrollTrigger:{trigger:el,start:'top 85%'}}));
+  // counters
+  document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count,o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true},onUpdate:()=>el.textContent=Math.round(o.v)})});
+  gsap.from('.fact',{opacity:0,y:30,stagger:.12,duration:.9,scrollTrigger:{trigger:'#facts',start:'top 85%',once:true}});
+  // arch photo opens
+  gsap.fromTo('#archA',{clipPath:'inset(100% 0 0 0 round 999px 999px 18px 18px)'},{clipPath:'inset(0% 0 0 0 round 999px 999px 18px 18px)',duration:1.6,ease:'power3.inOut',scrollTrigger:{trigger:'#archA',start:'top 80%'}});
+  gsap.to('#archA img',{scale:1,ease:'none',scrollTrigger:{trigger:'#archA',start:'top bottom',end:'bottom top',scrub:true}});
+  // stay parallax
+  gsap.fromTo('#stayBg',{yPercent:-8},{yPercent:8,ease:'none',scrollTrigger:{trigger:'#stay',start:'top bottom',end:'bottom top',scrub:true}});
+  // pool day -> night
+  const pt=gsap.timeline({scrollTrigger:{trigger:'#pool',start:'top 75%',end:'center center',scrub:true,onUpdate:s=>{$('poolTag').textContent=s.progress>.9?'Lights on':'Scroll to watch the lights come on'}}});
+  pt.fromTo('#poolDay',{opacity:1},{opacity:0,ease:'none'},0).fromTo(lit,{v:0},{v:1,ease:'none'},0);
+  // carousel, occasions and gallery entrances
+  gsap.from('#rail',{opacity:0,x:120,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'#stage',start:'top 85%',once:true}});
+  gsap.fromTo('#bento>*',{clipPath:'inset(0 0 100% 0)',y:40},{clipPath:'inset(0 0 0% 0)',y:0,stagger:{each:.08,from:'start'},duration:1.2,ease:'power3.inOut',scrollTrigger:{trigger:'#bento',start:'top 85%',once:true}});
+}else{lit.v=1;$('poolDay').style.opacity=0;$('poolTag').textContent='Lights on'}
+}
+</script>
+</body>
+</html>
