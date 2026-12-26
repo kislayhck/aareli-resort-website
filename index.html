@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aareli Resort, Diveagar</title>
 <meta name="claude:search" content="An animated website for a beach resort on the Konkan coast. It opens on an illustrated sunset beach with rolling waves and swaying palms, then scrolls through the resort, a glowing fibre-optic pool, a seafood restaurant, events, a gallery and an enquiry form that opens WhatsApp. Deep green, sand gold and cream, like a boutique hotel or resort landing page.">
-<meta name="description" content="Aareli Resort, Diveagar: 21 premium rooms, an optical fibre swimming pool and authentic Malvani seafood, one minute from the sea on the Konkan coast.">
+<meta name="description" content="Aareli Resort, Diveagar: Deluxe, Super Deluxe, Suite and Premium rooms, an optical fibre swimming pool and authentic Malvani seafood, one minute from the sea on the Konkan coast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -53,7 +53,7 @@ nav .btn{min-height:44px;padding:0 20px}
 #menuBtn{display:none;background:none;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:999px;min-height:44px;padding:0 18px;font:500 15px var(--sans)}
 @media(max-width:980px){
  #menuBtn{display:block}
- nav{position:fixed;inset:0;background:var(--green);flex-direction:column;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .35s}
+ nav{position:fixed;inset:0;height:100dvh;z-index:1;background:var(--green);flex-direction:column;justify-content:center;gap:22px;opacity:0;pointer-events:none;transition:opacity .35s}
  nav a{font:500 26px var(--serif)}
  nav.open{opacity:1;pointer-events:auto}
  #menuBtn{position:relative;z-index:2}
@@ -157,6 +157,32 @@ nav .btn{min-height:44px;padding:0 20px}
 .pool-frame .day{position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,236,200,.8),rgba(47,127,134,.35));mix-blend-mode:normal}
 .pool-tag{position:absolute;left:18px;bottom:16px;background:rgba(11,31,30,.75);border:1px solid rgba(143,216,222,.5);padding:8px 14px;border-radius:999px;font-size:14px}
 
+
+/* rooms */
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
+.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.room{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
+.room:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(23,61,59,.45)}
+.room .ph{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:120px 120px 0 0;margin:10px 10px 0}
+.room img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.room:hover img{transform:scale(1.06)}
+.room .bd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.room h3{font-size:24px}
+.room .ct{align-self:start;font-size:14px;color:#13211f;background:#d8bb86;border-radius:999px;padding:3px 12px}
+.room p{font-size:15px;color:var(--soft);flex:1}
+.room a{font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--gold);align-self:start;margin-top:6px}
+.rfoot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.hallc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--green);color:#fff;border-radius:24px;padding:12px}
+.hallc img{width:100%;height:100%;min-height:170px;object-fit:cover;border-radius:16px}
+.hallc b{font:500 28px var(--serif)}
+.hallc p{color:#dcd4c3;margin:6px 0 16px;font-size:15px}
+.hallc .btn{color:#fff;min-height:44px;padding:0 18px;font-size:15px}
+.amen{list-style:none;margin:0;padding:22px 24px;border:1px solid var(--line);border-radius:24px;display:grid;gap:12px;align-content:center;font-size:16px}
+.amen li{display:flex;gap:12px;align-items:center}
+.amen li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+@media(max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rfoot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.rgrid{gap:12px}.room .bd{padding:12px 14px 16px}.room h3{font-size:19px}.room p{display:none}.room .ph{margin:6px 6px 0}.hallc{grid-template-columns:minmax(0,1fr)}.hallc div{padding:4px 10px 10px}}
+
 /* dining */
 #dining{overflow:hidden}
 #dining .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:20px}
@@ -252,7 +278,7 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
   <a class="brand" href="#top" aria-label="Aareli Resort home"><img src="img/logo-circle.png" alt="Aareli Resort logo"><span><b>AARELI</b><small>Resort · Diveagar</small></span></a>
   <button id="menuBtn" aria-expanded="false" aria-controls="nav">Menu</button>
   <nav id="nav">
-    <a href="#story">Our story</a><a href="#stay">The stay</a><a href="#pool">The pool</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a>
+    <a href="#story">Our story</a><a href="#rooms">Rooms</a><a href="#pool">The pool</a><a href="#dining">Dining</a><a href="#gallery">Gallery</a>
     <a class="btn gold" href="#contact">Enquire now</a>
   </nav>
 </header>
@@ -264,12 +290,12 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
     <div class="hero-copy">
       <div class="kicker">A hideaway by the Konkan coast</div>
       <h1 id="h1">Your coastal <em id="rot">escape</em> begins here.</h1>
-      <p id="hp">21 premium rooms, a glowing optical fibre pool and authentic Malvani seafood, just one minute from the sea at Diveagar.</p>
+      <p id="hp">Premium rooms, a glowing optical fibre pool and authentic Malvani seafood, just one minute from the sea at Diveagar.</p>
       <div class="hero-cta" id="hc">
         <a class="btn gold" href="#contact">Plan your stay</a>
         <a class="btn ghost" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20I%20would%20like%20to%20enquire%20about%20a%20stay." target="_blank" rel="noopener">WhatsApp us</a>
       </div>
-      <div class="rating" id="hr"><span><b>21</b>rooms</span><i></i><span><b>1</b>min to the sea</span><i></i><span><b>3</b>meals a day</span></div>
+      <div class="rating" id="hr"><span><b>4</b>room types</span><i></i><span><b>1</b>min to the sea</span><i></i><span><b>3</b>meals a day</span></div>
     </div>
     <div class="hero-art" id="art">
       <svg class="hline" viewBox="0 0 448 553" preserveAspectRatio="none" aria-hidden="true"><path id="archLine" d="M2 551 V226 A222 222 0 0 1 446 226 V551 Z"/></svg>
@@ -287,7 +313,7 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
 </section>
 <section id="facts" class="band" aria-label="Aareli at a glance">
   <div class="wrap facts">
-    <div class="fact"><b data-count="21">21</b><span>Premium guest rooms</span></div>
+    <div class="fact"><b data-count="4">4</b><span>Room categories, from Deluxe to Suite</span></div>
     <div class="fact"><b data-count="1">1</b><span>Minute walk to the sea</span></div>
     <div class="fact"><b>Fibre</b><span>Optic concept swimming pool</span></div>
     <div class="fact"><b data-count="3">3</b><span>Malvani meals a day at The Lion's Table</span></div>
@@ -314,9 +340,24 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
   <div class="wrap">
     <div class="kicker">The stay</div>
     <h2 class="r">Feel at ease.<br><em>Feel at home.</em></h2>
-    <p class="lead r">Whether it's a family break, a weekend with friends or a little time just for yourself, settle into one of 21 calm, comfortable rooms made for slowing down.</p>
-    <div class="chips r"><span>21 premium rooms</span><span>1 minute from the sea</span><span>Family and group friendly</span><span>In-house restaurant</span></div>
-    <a class="btn gold r" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20Please%20share%20room%20availability%20and%20rates." target="_blank" rel="noopener">Ask for rates and availability</a>
+    <p class="lead r">Whether it's a family break, a weekend with friends or a little time just for yourself, settle into a calm, comfortable room made for slowing down.</p>
+    <div class="chips r"><span>4 room categories</span><span>1 minute from the sea</span><span>AC hall for events</span><span>High-speed Wi-Fi</span></div>
+    <a class="btn gold r" href="#rooms">See our rooms</a>
+  </div>
+</section>
+
+<section id="rooms" class="band">
+  <div class="wrap">
+    <div class="rhead">
+      <div><div class="kicker r">Our accommodation</div>
+      <h2 class="r">Your premium stay <em>at Diveagar.</em></h2></div>
+      <p class="lead r" style="max-width:44ch">Four room categories, all close to the pool, the restaurant and the sea.</p>
+    </div>
+    <div class="rgrid" id="rgrid"></div>
+    <div class="rfoot">
+      <div class="hallc r"><img src="img/hall.webp" alt="Aareli's air-conditioned banquet hall set up with rows of chairs" loading="lazy"><div><b>AC Hall</b><p>Ideal for meetings, events and celebrations.</p><a class="btn line" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20I%20would%20like%20to%20enquire%20about%20booking%20the%20AC%20hall." target="_blank" rel="noopener">Enquire about the hall</a></div></div>
+      <ul class="amen r"><li>1 minute from the sea</li><li>Swimming pool</li><li>Multi-cuisine dining</li><li>AC hall for events and meetings</li><li>High-speed Wi-Fi</li></ul>
+    </div>
   </div>
 </section>
 
@@ -565,6 +606,8 @@ const dishes=[['thali','Aareli Special Fish Thali','Fish fry, curry, prawns, ric
 $('rail').innerHTML=dishes.map(([i,n,d,t])=>`<article class="dish"><img src="img/${i}.webp" alt="${n}" loading="lazy"><div class="t"><span class="tag">${t}</span><h3>${n}</h3><p>${d}</p></div></article>`).join('');
 $('prog').innerHTML=dishes.map((d,i)=>`<i role="button" tabindex="0" aria-label="Show ${d[1]}"></i>`).join('');
 const gal=[['pool-night','The fibre optic pool at night','w2 h2'],['balcony','Garden corridor','h2'],['thali','Aareli Special Fish Thali',''],['pomfret','Paplet rava fry',''],['resort-night','Aareli after sunset','w2'],['sol-kadhi','Sol kadhi',''],['insta','',''],['surmai-curry','Surmai curry',''],['chicken-handi','Chicken handi',''],['paneer','Paneer specials','w2']];
+const roomsData=[['room-deluxe','Deluxe Room','3 rooms','A comfortable, well-appointed room for a relaxed stay.'],['room-super-deluxe','Super Deluxe Room','10 rooms','A larger room with a cosy sitting area.'],['room-suite','Suite Room','2 rooms','Our suite, made for special occasions.'],['room-premium','Premium Room','','Elegant interiors with warm lighting and plush bedding.']];
+$('rgrid').innerHTML=roomsData.map(([i,n,c,d])=>`<article class="room r"><div class="ph"><img src="img/${i}.webp" alt="${n} at Aareli Resort" loading="lazy"></div><div class="bd"><h3>${n}</h3>${c?`<span class="ct">${c}</span>`:''}<p>${d}</p><a href="https://wa.me/919607642121?text=${encodeURIComponent('Hello Aareli Resort! Please share rates and availability for the '+n+'.')}" target="_blank" rel="noopener">Ask for rates ↗</a></div></article>`).join('');
 const photos=gal.filter(g=>g[0]!=='insta');
 $('bento').innerHTML=gal.map(([i,a,c])=>i==='insta'?`<a class="insta" href="https://www.instagram.com/aareli_resort/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><div><b>More moments on Instagram</b><br><span>@aareli_resort ↗</span></div></a>`:`<button class="tile ${c}" data-p="${photos.findIndex(p=>p[0]===i)}" aria-label="Open photo: ${a}"><img src="img/${i}.webp" alt="${a}" loading="lazy"><span class="cap2">${a}</span></button>`).join('');
 
@@ -635,7 +678,7 @@ if(window.gsap&&!reduce){
     .from('.seal',{scale:0,rotate:-120,duration:1.2,ease:'back.out(1.6)'},1.6)
     .from('.pill',{opacity:0,x:40,duration:1},1.9)
     .from('.cap',{opacity:0,y:16,duration:.8},2)
-    .from('header',{y:-80,opacity:0,duration:.9},1.1);
+    .from('header',{y:-80,opacity:0,duration:.9,clearProps:'transform,opacity'},1.1);
   // rotating word
   const words=['escape','retreat','feast','celebration'];let wi=0;const rot=$('rot');
   gsap.delayedCall(4,function cyc(){wi=(wi+1)%words.length;gsap.to(rot,{yPercent:-100,opacity:0,duration:.45,ease:'power2.in',onComplete:()=>{rot.textContent=words[wi];gsap.fromTo(rot,{yPercent:100,opacity:0},{yPercent:0,opacity:1,duration:.6,ease:'power3.out'})}});gsap.delayedCall(3.2,cyc)});
