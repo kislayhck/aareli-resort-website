@@ -163,30 +163,46 @@ nav .btn{min-height:44px;padding:0 20px}
 
 
 /* rooms */
-.rv{transition:none!important}
-.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
-.rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
-.room{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
-.room:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(23,61,59,.45)}
-.room .ph{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:120px 120px 0 0;margin:10px 10px 0}
-.room img{width:100%;height:100%;object-fit:cover;transition:transform 1s}
-.room:hover img{transform:scale(1.06)}
-.room .bd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.room h3{font-size:24px}
-.room .ct{position:absolute;right:12px;bottom:12px;z-index:2;font-size:14px;font-weight:500;color:#13211f;background:#d8bb86;border-radius:999px;padding:4px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
-.room p{font-size:15px;color:var(--soft);flex:1}
-.room a{font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--gold);align-self:start;margin-top:6px}
-.rfoot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
-.hallc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:22px;align-items:center;background:var(--green);color:#fff;border-radius:24px;padding:12px}
-.hallc img{width:100%;height:100%;min-height:170px;object-fit:cover;border-radius:16px}
-.hallc b{font:500 28px var(--serif)}
-.hallc p{color:#dcd4c3;margin:6px 0 16px;font-size:15px}
-.hallc .btn{color:#fff;min-height:44px;padding:0 18px;font-size:15px}
-.amen{list-style:none;margin:0;padding:22px 24px;border:1px solid var(--line);border-radius:24px;display:grid;gap:12px;align-content:center;font-size:16px}
-.amen li{display:flex;gap:12px;align-items:center}
-.amen li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
-@media(max-width:1000px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rfoot{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.rgrid{gap:12px}.room .bd{padding:12px 14px 16px}.room h3{font-size:19px}.room p{display:none}.room .ph{margin:6px 6px 0}.hallc{grid-template-columns:minmax(0,1fr)}.hallc div{padding:4px 10px 10px}}
+#rooms{background:var(--bg)}
+.rms{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,90px);align-items:start}
+.rms-intro{position:sticky;top:110px}
+.rms-total{display:flex;align-items:baseline;gap:14px;margin:28px 0 8px;padding-top:24px;border-top:1px solid var(--line)}
+.rms-total b{font:400 clamp(72px,9vw,110px)/.9 var(--serif);color:var(--gold)}
+.rms-total span{font-size:17px;color:var(--soft);line-height:1.4}
+.rms-intro .lead{margin:18px 0 26px}
+.rms-cta{display:flex;flex-wrap:wrap;gap:12px}
+.rms-cta .btn.ln{border-color:var(--gold);color:var(--text);background:transparent}
+.rlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rrow{display:grid;grid-template-columns:44px 150px minmax(0,1fr) auto;gap:22px;align-items:center;padding:22px 12px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--text);border-radius:14px;transition:background .3s}
+.rrow:hover{background:var(--card)}
+.rrow .no{font:italic 400 18px var(--serif);color:var(--gold)}
+.rrow img{width:150px;height:96px;object-fit:cover;border-radius:60px 60px 10px 10px;display:block}
+.rrow h3{font-size:clamp(22px,2.2vw,28px);margin:0 0 4px}
+.rrow p{margin:0;font-size:15px;color:var(--soft)}
+.rrow .rt{font-size:14px;font-weight:500;color:var(--text);border-bottom:1px solid var(--gold);display:inline-block;margin-top:8px}
+.rrow .ct{text-align:right;line-height:1}
+.rrow .ct b{display:block;font:400 44px var(--serif);color:var(--gold)}
+.rrow .ct small{font-size:13px;color:var(--soft);letter-spacing:.04em}
+.hallx{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:22px;align-items:center;margin-top:28px;padding:16px;border-radius:22px;background:var(--green);color:#fff;border:1px solid rgba(216,187,134,.35)}
+.hallx img{width:150px;height:96px;object-fit:cover;border-radius:14px;display:block}
+.hallx b{font:500 26px var(--serif);display:block}
+.hallx p{margin:4px 0 0;color:#dcd4c3;font-size:15px}
+.hallx .btn{color:#fff;border-color:#d8bb86;min-height:44px;font-size:15px;padding:0 18px;background:transparent}
+.amenx{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.amenx li{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--soft)}
+@media(max-width:1000px){.rms{grid-template-columns:minmax(0,1fr)}.rms-intro{position:static}}
+@media(max-width:640px){
+.rrow{grid-template-columns:96px minmax(0,1fr) auto;gap:14px;padding:16px 4px}
+.rrow .no{display:none}
+.rrow img{width:96px;height:72px;border-radius:40px 40px 8px 8px}
+.rrow h3{font-size:20px}
+.rrow p{display:none}
+.rrow .ct b{font-size:32px}
+.hallx{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:12px}
+.hallx img{width:96px;height:72px}
+.hallx b{font-size:21px}
+.hallx .btn{grid-column:1/-1;justify-content:center}
+}
 
 /* dining */
 #dining{overflow:hidden}
@@ -352,16 +368,18 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
 </section>
 
 <section id="rooms" class="band">
-  <div class="wrap">
-    <div class="rhead">
-      <div><div class="kicker r">Our accommodation</div>
-      <h2 class="r">Your premium stay <em>at Diveagar.</em></h2></div>
-      <p class="lead r" style="max-width:44ch">23 rooms across four categories, all close to the pool, the restaurant and the sea.</p>
+  <div class="wrap rms">
+    <div class="rms-intro">
+      <div class="kicker">Our accommodation</div>
+      <h2>Your premium stay <em>at Diveagar.</em></h2>
+      <div class="rms-total"><b>23</b><span>rooms across<br>four categories</span></div>
+      <p class="lead">Every room is a short walk from the pool, the restaurant and the sea. Tell us your dates and we will share rates on WhatsApp.</p>
+      <div class="rms-cta"><a class="btn gold" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20Please%20share%20room%20rates%20and%20availability." target="_blank" rel="noopener">Ask for room rates</a></div>
     </div>
-    <div class="rgrid" id="rgrid"></div>
-    <div class="rfoot">
-      <div class="hallc r"><img src="img/hall.webp" alt="Aareli's air-conditioned banquet hall set up with rows of chairs" loading="lazy"><div><b>AC Hall</b><p>Ideal for meetings, events and celebrations.</p><a class="btn line" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20I%20would%20like%20to%20enquire%20about%20booking%20the%20AC%20hall." target="_blank" rel="noopener">Enquire about the hall</a></div></div>
-      <ul class="amen r"><li>1 minute from the sea</li><li>Swimming pool</li><li>Multi-cuisine dining</li><li>AC hall for events and meetings</li><li>High-speed Wi-Fi</li></ul>
+    <div>
+      <ul class="rlist" id="rgrid"></ul>
+      <div class="hallx"><img src="img/hall.webp" alt="Aareli's air-conditioned banquet hall set up with rows of chairs" loading="lazy"><div><b>AC Hall</b><p>For meetings, events and celebrations.</p></div><a class="btn" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20I%20would%20like%20to%20enquire%20about%20booking%20the%20AC%20hall." target="_blank" rel="noopener">Enquire about the hall</a></div>
+      <ul class="amenx"><li>1 minute from the sea</li><li>Swimming pool</li><li>Multi-cuisine dining</li><li>High-speed Wi-Fi</li></ul>
     </div>
   </div>
 </section>
@@ -612,7 +630,7 @@ $('rail').innerHTML=dishes.map(([i,n,d,t])=>`<article class="dish"><img src="img
 $('prog').innerHTML=dishes.map((d,i)=>`<i role="button" tabindex="0" aria-label="Show ${d[1]}"></i>`).join('');
 const gal=[['pool-night','The fibre optic pool at night','w2 h2'],['balcony','Garden corridor','h2'],['thali','Aareli Special Fish Thali',''],['pomfret','Paplet rava fry',''],['resort-night','Aareli after sunset','w2'],['sol-kadhi','Sol kadhi',''],['insta','',''],['surmai-curry','Surmai curry',''],['chicken-handi','Chicken handi',''],['paneer','Paneer specials','w2']];
 const roomsData=[['room-deluxe','Deluxe Room','3 rooms','A comfortable, well-appointed room for a relaxed stay.'],['room-super-deluxe','Super Deluxe Room','10 rooms','A larger room with a cosy sitting area.'],['room-suite','Suite Room','2 rooms','Our suite, made for special occasions.'],['room-premium','Premium Room','8 rooms','Elegant interiors with warm lighting and plush bedding.']];
-$('rgrid').innerHTML=roomsData.map(([i,n,c,d])=>`<article class="room r"><div class="ph"><img src="img/${i}.webp" alt="${n} at Aareli Resort" loading="lazy">${c?`<span class="ct">${c}</span>`:''}</div><div class="bd"><h3>${n}</h3><p>${d}</p><a href="https://wa.me/919607642121?text=${encodeURIComponent('Hello Aareli Resort! Please share rates and availability for the '+n+'.')}" target="_blank" rel="noopener">Ask for rates ↗</a></div></article>`).join('');
+$('rgrid').innerHTML=roomsData.map(([i,n,c,d],x)=>`<li><a class="rrow" href="https://wa.me/919607642121?text=${encodeURIComponent('Hello Aareli Resort! Please share rates and availability for the '+n+'.')}" target="_blank" rel="noopener"><span class="no">0${x+1}</span><img src="img/${i}.webp" alt="${n} at Aareli Resort" loading="lazy"><div><h3>${n}</h3><p>${d}</p><span class="rt">Ask for rates ↗</span></div><span class="ct"><b>${parseInt(c)}</b><small>ROOMS</small></span></a></li>`).join('');
 const photos=gal.filter(g=>g[0]!=='insta');
 $('bento').innerHTML=gal.map(([i,a,c])=>i==='insta'?`<a class="insta" href="https://www.instagram.com/aareli_resort/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><div><b>More moments on Instagram</b><br><span>@aareli_resort ↗</span></div></a>`:`<button class="tile ${c}" data-p="${photos.findIndex(p=>p[0]===i)}" aria-label="Open photo: ${a}"><img src="img/${i}.webp" alt="${a}" loading="lazy"><span class="cap2">${a}</span></button>`).join('');
 
