@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aareli Resort, Diveagar</title>
 <meta name="claude:search" content="An animated website for a beach resort on the Konkan coast. It opens on an illustrated sunset beach with rolling waves and swaying palms, then scrolls through the resort, a glowing fibre-optic pool, a seafood restaurant, events, a gallery and an enquiry form that opens WhatsApp. Deep green, sand gold and cream, like a boutique hotel or resort landing page.">
-<meta name="description" content="Aareli Resort, Diveagar: Deluxe, Super Deluxe, Suite and Premium rooms, an optical fibre swimming pool and authentic Malvani seafood, one minute from the sea on the Konkan coast.">
+<meta name="description" content="Aareli Resort, Diveagar: 23 rooms in four categories, an optical fibre swimming pool and authentic Malvani seafood, one minute from the sea on the Konkan coast.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
@@ -163,6 +163,7 @@ nav .btn{min-height:44px;padding:0 20px}
 
 
 /* rooms */
+.rv{transition:none!important}
 .rhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
 .rgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
 .room{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
@@ -172,7 +173,7 @@ nav .btn{min-height:44px;padding:0 20px}
 .room:hover img{transform:scale(1.06)}
 .room .bd{padding:18px 20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
 .room h3{font-size:24px}
-.room .ct{align-self:start;font-size:14px;color:#13211f;background:#d8bb86;border-radius:999px;padding:3px 12px}
+.room .ct{position:absolute;right:12px;bottom:12px;z-index:2;font-size:14px;font-weight:500;color:#13211f;background:#d8bb86;border-radius:999px;padding:4px 12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .room p{font-size:15px;color:var(--soft);flex:1}
 .room a{font-size:15px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--gold);align-self:start;margin-top:6px}
 .rfoot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;margin-top:18px}
@@ -234,8 +235,8 @@ nav .btn{min-height:44px;padding:0 20px}
 .tile figcaption,.tile .cap2{position:absolute;left:18px;right:18px;bottom:14px;z-index:2;color:#fff;font:italic 500 19px var(--serif);transform:translateY(16px);opacity:0;transition:transform .5s,opacity .5s}
 .tile:hover .cap2,.tile:focus-visible .cap2{transform:none;opacity:1}
 .w2{grid-column:span 2}.h2{grid-row:span 2}
-.insta{background:linear-gradient(150deg,#173d3b,#0f2422);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;border-radius:22px;border:1px solid rgba(185,155,104,.4);transition:transform .4s}
-.insta:hover{transform:translateY(-4px)}
+.insta{background:linear-gradient(150deg,#173d3b,#0f2422);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;border-radius:22px;border:1px solid rgba(185,155,104,.4);transition:border-color .4s}
+.insta:hover{border-color:#d8bb86}
 .insta svg{width:34px;height:34px;stroke:#d8bb86;fill:none;stroke-width:1.6}
 .insta b{font:500 22px/1.15 var(--serif)}
 .insta span{font-size:14px;color:#d8bb86}
@@ -294,12 +295,12 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
     <div class="hero-copy">
       <div class="kicker">A hideaway by the Konkan coast</div>
       <h1 id="h1">Your coastal <em id="rot">escape</em> begins here.</h1>
-      <p id="hp">Premium rooms, a glowing optical fibre pool and authentic Malvani seafood, just one minute from the sea at Diveagar.</p>
+      <p id="hp">23 premium rooms, a glowing optical fibre pool and authentic Malvani seafood, just one minute from the sea at Diveagar.</p>
       <div class="hero-cta" id="hc">
         <a class="btn gold" href="#contact">Plan your stay</a>
         <a class="btn ghost" href="https://wa.me/919607642121?text=Hello%20Aareli%20Resort!%20I%20would%20like%20to%20enquire%20about%20a%20stay." target="_blank" rel="noopener">WhatsApp us</a>
       </div>
-      <div class="rating" id="hr"><span><b>4</b>room types</span><i></i><span><b>1</b>min to the sea</span><i></i><span><b>3</b>meals a day</span></div>
+      <div class="rating" id="hr"><span><b>23</b>rooms</span><i></i><span><b>1</b>min to the sea</span><i></i><span><b>3</b>meals a day</span></div>
     </div>
     <div class="hero-art" id="art">
       <svg class="hline" viewBox="0 0 448 553" preserveAspectRatio="none" aria-hidden="true"><path id="archLine" d="M2 551 V226 A222 222 0 0 1 446 226 V551 Z"/></svg>
@@ -317,7 +318,7 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
 </section>
 <section id="facts" class="band" aria-label="Aareli at a glance">
   <div class="wrap facts">
-    <div class="fact"><b data-count="4">4</b><span>Room categories, from Deluxe to Suite</span></div>
+    <div class="fact"><b data-count="23">23</b><span>Rooms across four categories</span></div>
     <div class="fact"><b data-count="1">1</b><span>Minute walk to the sea</span></div>
     <div class="fact"><b>Fibre</b><span>Optic concept swimming pool</span></div>
     <div class="fact"><b data-count="3">3</b><span>Malvani meals a day at The Lion's Table</span></div>
@@ -345,7 +346,7 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
     <div class="kicker">The stay</div>
     <h2 class="r">Feel at ease.<br><em>Feel at home.</em></h2>
     <p class="lead r">Whether it's a family break, a weekend with friends or a little time just for yourself, settle into a calm, comfortable room made for slowing down.</p>
-    <div class="chips r"><span>4 room categories</span><span>1 minute from the sea</span><span>AC hall for events</span><span>High-speed Wi-Fi</span></div>
+    <div class="chips r"><span>23 rooms, 4 categories</span><span>1 minute from the sea</span><span>AC hall for events</span><span>High-speed Wi-Fi</span></div>
     <a class="btn gold r" href="#rooms">See our rooms</a>
   </div>
 </section>
@@ -355,7 +356,7 @@ footer small{display:block;margin-top:22px;font-size:13px;opacity:.75}
     <div class="rhead">
       <div><div class="kicker r">Our accommodation</div>
       <h2 class="r">Your premium stay <em>at Diveagar.</em></h2></div>
-      <p class="lead r" style="max-width:44ch">Four room categories, all close to the pool, the restaurant and the sea.</p>
+      <p class="lead r" style="max-width:44ch">23 rooms across four categories, all close to the pool, the restaurant and the sea.</p>
     </div>
     <div class="rgrid" id="rgrid"></div>
     <div class="rfoot">
@@ -610,8 +611,8 @@ const dishes=[['thali','Aareli Special Fish Thali','Fish fry, curry, prawns, ric
 $('rail').innerHTML=dishes.map(([i,n,d,t])=>`<article class="dish"><img src="img/${i}.webp" alt="${n}" loading="lazy"><div class="t"><span class="tag">${t}</span><h3>${n}</h3><p>${d}</p></div></article>`).join('');
 $('prog').innerHTML=dishes.map((d,i)=>`<i role="button" tabindex="0" aria-label="Show ${d[1]}"></i>`).join('');
 const gal=[['pool-night','The fibre optic pool at night','w2 h2'],['balcony','Garden corridor','h2'],['thali','Aareli Special Fish Thali',''],['pomfret','Paplet rava fry',''],['resort-night','Aareli after sunset','w2'],['sol-kadhi','Sol kadhi',''],['insta','',''],['surmai-curry','Surmai curry',''],['chicken-handi','Chicken handi',''],['paneer','Paneer specials','w2']];
-const roomsData=[['room-deluxe','Deluxe Room','3 rooms','A comfortable, well-appointed room for a relaxed stay.'],['room-super-deluxe','Super Deluxe Room','10 rooms','A larger room with a cosy sitting area.'],['room-suite','Suite Room','2 rooms','Our suite, made for special occasions.'],['room-premium','Premium Room','','Elegant interiors with warm lighting and plush bedding.']];
-$('rgrid').innerHTML=roomsData.map(([i,n,c,d])=>`<article class="room r"><div class="ph"><img src="img/${i}.webp" alt="${n} at Aareli Resort" loading="lazy"></div><div class="bd"><h3>${n}</h3>${c?`<span class="ct">${c}</span>`:''}<p>${d}</p><a href="https://wa.me/919607642121?text=${encodeURIComponent('Hello Aareli Resort! Please share rates and availability for the '+n+'.')}" target="_blank" rel="noopener">Ask for rates ↗</a></div></article>`).join('');
+const roomsData=[['room-deluxe','Deluxe Room','3 rooms','A comfortable, well-appointed room for a relaxed stay.'],['room-super-deluxe','Super Deluxe Room','10 rooms','A larger room with a cosy sitting area.'],['room-suite','Suite Room','2 rooms','Our suite, made for special occasions.'],['room-premium','Premium Room','8 rooms','Elegant interiors with warm lighting and plush bedding.']];
+$('rgrid').innerHTML=roomsData.map(([i,n,c,d])=>`<article class="room r"><div class="ph"><img src="img/${i}.webp" alt="${n} at Aareli Resort" loading="lazy">${c?`<span class="ct">${c}</span>`:''}</div><div class="bd"><h3>${n}</h3><p>${d}</p><a href="https://wa.me/919607642121?text=${encodeURIComponent('Hello Aareli Resort! Please share rates and availability for the '+n+'.')}" target="_blank" rel="noopener">Ask for rates ↗</a></div></article>`).join('');
 const photos=gal.filter(g=>g[0]!=='insta');
 $('bento').innerHTML=gal.map(([i,a,c])=>i==='insta'?`<a class="insta" href="https://www.instagram.com/aareli_resort/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg><div><b>More moments on Instagram</b><br><span>@aareli_resort ↗</span></div></a>`:`<button class="tile ${c}" data-p="${photos.findIndex(p=>p[0]===i)}" aria-label="Open photo: ${a}"><img src="img/${i}.webp" alt="${a}" loading="lazy"><span class="cap2">${a}</span></button>`).join('');
 
@@ -697,7 +698,7 @@ if(window.gsap&&!reduce){
   gsap.to('.hero-copy',{y:-120,opacity:0,scrollTrigger:hs});
   gsap.to('#art',{yPercent:-18,scrollTrigger:hs});
   // reveals
-  ScrollTrigger.batch('.r',{start:'top 88%',once:true,onEnter:b=>gsap.from(b,{opacity:0,y:40,stagger:.1,duration:1,ease:'power3.out'})});
+  ScrollTrigger.batch('.r',{start:'top 88%',once:true,onEnter:b=>{b.forEach(e=>e.classList.add('rv'));gsap.from(b,{opacity:0,y:40,stagger:.1,duration:1,ease:'power3.out',clearProps:'transform,opacity,translate,rotate,scale',onComplete:()=>b.forEach(e=>e.classList.remove('rv'))})}});
   gsap.utils.toArray('.draw').forEach(el=>gsap.from(el,{scaleX:0,duration:1.2,ease:'power2.inOut',scrollTrigger:{trigger:el,start:'top 85%'}}));
   // counters
   document.querySelectorAll('[data-count]').forEach(el=>{const n=+el.dataset.count,o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 90%',once:true},onUpdate:()=>el.textContent=Math.round(o.v)})});
@@ -712,7 +713,7 @@ if(window.gsap&&!reduce){
   pt.fromTo('#poolDay',{opacity:1},{opacity:0,ease:'none'},0).fromTo(lit,{v:0},{v:1,ease:'none'},0);
   // carousel, occasions and gallery entrances
   gsap.from('#rail',{opacity:0,x:120,duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'#stage',start:'top 85%',once:true}});
-  gsap.fromTo('#bento>*',{clipPath:'inset(0 0 100% 0)',y:40},{clipPath:'inset(0 0 0% 0)',y:0,stagger:{each:.08,from:'start'},duration:1.2,ease:'power3.inOut',scrollTrigger:{trigger:'#bento',start:'top 85%',once:true}});
+  gsap.fromTo('#bento>*',{clipPath:'inset(0 0 100% 0)',y:40},{clipPath:'inset(0 0 0% 0)',y:0,stagger:{each:.08,from:'start'},duration:1.2,ease:'power3.inOut',clearProps:'transform,clipPath,translate,rotate,scale',scrollTrigger:{trigger:'#bento',start:'top 85%',once:true}});
 }else{lit.v=1;$('poolDay').style.opacity=0;$('poolTag').textContent='Lights on'}
 }
 </script>
